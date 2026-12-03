@@ -1,10 +1,7 @@
 package com.monkey453qw.phone.screenshot
 
 import android.content.Context
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -16,10 +13,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.monkey453qw.phone.core.ContactsDirectory
 import com.monkey453qw.phone.core.SettingsStore
-import com.monkey453qw.phone.ui.screens.KeypadScreen
-import com.monkey453qw.phone.ui.screens.SettingsScreen
+import com.monkey453qw.phone.ui.PhoneDestination
+import com.monkey453qw.phone.ui.PhoneShell
 import com.monkey453qw.phone.ui.theme.PhoneTheme
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -83,15 +79,10 @@ class ScreenshotTest {
         compose.setContent {
             PhoneTheme(darkTheme = dark) {
                 Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .windowInsetsPadding(WindowInsets.safeDrawing),
+                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surface,
                 ) {
-                    KeypadScreen(
-                        settings = SettingsStore(context),
-                        directory = ContactsDirectory(context),
-                    )
+                    PhoneShell(settings = SettingsStore(context))
                 }
             }
         }
@@ -123,9 +114,9 @@ class ScreenshotTest {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surface,
                 ) {
-                    SettingsScreen(
+                    PhoneShell(
                         settings = SettingsStore(context),
-                        onBack = {},
+                        initialDestination = PhoneDestination.SETTINGS,
                     )
                 }
             }

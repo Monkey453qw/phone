@@ -54,12 +54,15 @@ private data class TactilePalette(
 
 @Composable
 private fun tactilePalette(): TactilePalette {
-    val base = MaterialTheme.colorScheme.surface
-    val dark = base.luminance() < 0.5f
+    val surface = MaterialTheme.colorScheme.surface
+    val dark = surface.luminance() < 0.5f
     return TactilePalette(
-        base = base,
-        light = if (dark) Color.White.copy(alpha = 0.055f) else Color.White.copy(alpha = 0.9f),
-        shade = if (dark) Color.Black.copy(alpha = 0.62f) else Color(0xFFA6ABC2).copy(alpha = 0.55f),
+        // In dark mode a shadow on near-black is invisible, so the key itself
+        // steps up to the high surface container and the light border does the
+        // separating. Pressing drops it back towards the background.
+        base = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else surface,
+        light = if (dark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.9f),
+        shade = if (dark) Color.Black.copy(alpha = 0.55f) else Color(0xFFA6ABC2).copy(alpha = 0.55f),
         dark = dark,
     )
 }
