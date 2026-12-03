@@ -1,6 +1,7 @@
 package com.monkey453qw.phone.core
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -25,7 +26,7 @@ class SettingsStore(context: Context) {
         set(value) {
             if (value == themeState) return
             themeState = value
-            prefs.edit().putString(KEY_THEME, value.name).apply()
+            prefs.edit { putString(KEY_THEME, value.name) }
         }
 
     var tonesEnabled: Boolean
@@ -33,7 +34,7 @@ class SettingsStore(context: Context) {
         set(value) {
             if (value == tonesState) return
             tonesState = value
-            prefs.edit().putBoolean(KEY_TONES, value).apply()
+            prefs.edit { putBoolean(KEY_TONES, value) }
         }
 
     var hapticsEnabled: Boolean
@@ -41,7 +42,7 @@ class SettingsStore(context: Context) {
         set(value) {
             if (value == hapticsState) return
             hapticsState = value
-            prefs.edit().putBoolean(KEY_HAPTICS, value).apply()
+            prefs.edit { putBoolean(KEY_HAPTICS, value) }
         }
 
     private companion object {

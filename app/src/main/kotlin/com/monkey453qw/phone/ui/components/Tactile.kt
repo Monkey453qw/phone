@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
 private data class TactilePalette(
@@ -218,7 +219,7 @@ fun TactileSwitch(
     ) {
         Box(
             modifier = Modifier
-                .offset(x = offset, y = 2.dp)
+                .offset { IntOffset(offset.roundToPx(), 2.dp.roundToPx()) }
                 .size(24.dp)
                 .shadow(2.dp, CircleShape)
                 .background(thumbColor, CircleShape),

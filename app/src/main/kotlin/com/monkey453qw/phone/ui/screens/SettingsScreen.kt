@@ -5,7 +5,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
@@ -68,6 +67,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -404,7 +404,7 @@ fun SettingsScreen(
                     subtitle = "github.com/Monkey453qw/phone",
                     trailing = {
                         ActionPill("Open") {
-                            openExternal(context, Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL)))
+                            openExternal(context, Intent(Intent.ACTION_VIEW, SOURCE_URL.toUri()))
                         }
                     },
                 )
@@ -655,7 +655,7 @@ private fun fullScreenIntentAllowed(context: Context): Boolean? {
 }
 
 private fun appDetailsIntent(context: Context): Intent =
-    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
 
 private fun notificationSettingsIntent(context: Context): Intent =
     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -664,7 +664,7 @@ private fun notificationSettingsIntent(context: Context): Intent =
 private fun fullScreenIntentSettingsIntent(context: Context): Intent =
     Intent(
         Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
-        Uri.parse("package:${context.packageName}"),
+        "package:${context.packageName}".toUri(),
     )
 
 private fun openExternal(context: Context, intent: Intent) {
