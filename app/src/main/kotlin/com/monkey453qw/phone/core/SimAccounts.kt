@@ -1,5 +1,6 @@
 package com.monkey453qw.phone.core
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
@@ -7,6 +8,7 @@ import android.telecom.TelecomManager
 data class SimAccount(val label: String, val handle: PhoneAccountHandle)
 
 object SimAccounts {
+    @SuppressLint("MissingPermission")
     fun load(context: Context): List<SimAccount> {
         val telecom = context.getSystemService(TelecomManager::class.java) ?: return emptyList()
         return runCatching {

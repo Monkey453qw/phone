@@ -1,5 +1,7 @@
 package com.monkey453qw.phone.ui.screens
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.telephony.TelephonyManager
 import android.view.HapticFeedbackConstants
 import android.widget.Toast
@@ -131,8 +133,15 @@ fun KeypadScreen(
     }
 
     fun loadVoicemail() {
-        val telephony = context.getSystemService(TelephonyManager::class.java)
-        val voicemail = runCatching { telephony?.voiceMailNumber }.getOrNull()
+        if (!PermissionChecks.isGranted(context, PermissionChecks.PHONE_STATE)) {
+            Toast.makeText(
+                context,
+                "Allow Phone state to read the carrier voicemail number",
+                Toast.LENGTH_SHORT,
+            ).show()
+            return
+        }
+        val voicemail = readVoicemailNumber(context)
         if (voicemail.isNullOrBlank()) {
             Toast.makeText(context, "No voicemail number reported by the carrier", Toast.LENGTH_SHORT).show()
         } else {
@@ -385,6 +394,11 @@ fun KeypadScreen(
         }
     }
 }
+
+@SuppressLint("MissingPermission")
+private fun readVoicemailNumber(context: Context): String? = runCatching {
+    context.getSystemService(TelephonyManager::class.java)?.voiceMailNumber
+}.getOrNull()
 
 @Composable
 private fun KeypadButton(
