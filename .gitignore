@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
+local.properties
+
+# Release key is committed on purpose (see signing/README.md)
+!signing/
+!signing/phone-release.jks
+!signing/keystore.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Logs
+*.log

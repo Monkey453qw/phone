@@ -1,0 +1,80 @@
+name: Bug report
+description: Something in phone does not work on your device
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include phone numbers, contact
+        names or screenshots of your address book. The diagnostics file is safe
+        to attach (no contacts, no numbers).
+
+  - type: input
+    id: version
+    attributes:
+      label: phone version
+      description: Settings → About, or the APK file name
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: iQOO Z5 5G, Funtouch OS 13 (Android 13)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Keypad / dialling
+        - Contact search
+        - Call handoff
+        - Settings
+        - Diagnostics export
+        - Build or CI
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open phone
+        2. Type 98765
+        3. Tap the call button
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Paste the diagnostics report here if it is relevant.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am running the latest release, not an old preview.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: The stock Phone app is still installed as a fallback.
+          required: false

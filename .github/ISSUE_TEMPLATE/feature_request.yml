@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a capability that fits the offline dialer scope
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scope check before you write: `phone` will never record calls, add
+        video calling, look up caller ID online or use the network. Features
+        that need a server are out of scope by design.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation, not the solution.
+      placeholder: I call the same three numbers every day and the keypad forgets them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like phone to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Stock dialer behaviour, another FOSS dialer, or a manual workaround.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This works entirely offline, with no INTERNET permission.
+          required: true
+        - label: This does not involve call recording or voicemail transcription.
+          required: true

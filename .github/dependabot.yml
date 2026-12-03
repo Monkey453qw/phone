@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      androidx-compose:
+        patterns:
+          - 'androidx.compose*'
+      androidx-other:
+        patterns:
+          - 'androidx.*'
+          - 'com.android.*'
+    ignore:
+      # AGP major upgrades need a manual Gradle/SDK check on the phone build box.
+      - dependency-name: 'com.android.tools.build:gradle'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
