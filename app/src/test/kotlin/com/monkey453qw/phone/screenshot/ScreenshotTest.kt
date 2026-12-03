@@ -11,7 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -108,7 +109,8 @@ class ScreenshotTest {
             "Key 1",
             "Key 0, +",
         ).forEach { key ->
-            compose.onNodeWithContentDescription(key).performClick()
+            compose.onNodeWithContentDescription(key)
+                .performSemanticsAction(SemanticsActions.OnClick)
         }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$OUTPUT_DIR/$name.png")
