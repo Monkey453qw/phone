@@ -36,7 +36,7 @@ jobs:
           packages: 'platforms;android-37.1 build-tools;37.0.0'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Verify the tag matches versionName
         if: github.event_name == 'push'
