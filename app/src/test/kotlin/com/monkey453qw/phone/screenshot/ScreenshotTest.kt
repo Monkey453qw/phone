@@ -106,7 +106,7 @@ class ScreenshotTest {
             "Key 4, GHI",
             "Key 3, DEF",
             "Key 2, ABC",
-            "Key 1",
+            "Key 1, VM",
             "Key 0, +",
         ).forEach { key ->
             compose.onNodeWithContentDescription(key)
