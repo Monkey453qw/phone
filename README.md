@@ -12,6 +12,15 @@ call log never leave the device.**
 > Phone app for now; the default-dialer role, Recents and the in-call screen land
 > in 0.2.0. See [docs/ROADMAP.md](docs/ROADMAP.md) for the exact split.
 
+<p align="center">
+  <img src="docs/screenshots/keypad-light.png" width="250" alt="Keypad in light theme, showing the number 98765 43210" />
+  <img src="docs/screenshots/keypad-dark.png" width="250" alt="Keypad in dark theme" />
+  <img src="docs/screenshots/settings-light.png" width="250" alt="Settings screen in light theme" />
+</p>
+
+<p align="center"><em>Rendered from the real Compose tree by Roborazzi on CI.
+Device rows show Robolectric's test labels; everything else is production UI.</em></p>
+
 ## What works today
 
 - **Keypad** — T9 name search over your local address book, DTMF tones, haptic

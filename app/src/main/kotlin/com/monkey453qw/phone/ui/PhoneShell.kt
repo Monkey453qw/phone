@@ -3,6 +3,7 @@ package com.monkey453qw.phone.ui
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -24,10 +25,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -102,26 +105,45 @@ private fun PhoneDock(
     ) {
         PhoneDestination.entries.forEach { item ->
             val active = item == selected
-            TactileButton(
-                onClick = { onSelect(item) },
-                modifier = Modifier
-                    .size(48.dp)
-                    .semantics {
-                        contentDescription = item.label
-                        this.selected = active
-                    },
-                elevation = if (active) 5.dp else 0.dp,
-            ) {
-                Icon(
-                    imageVector = item.icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp),
-                    tint = if (active) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
+            if (active) {
+                // Raised and filled: the dock reads as a physical rocker with the
+                // current screen pressed forward.
+                TactileButton(
+                    onClick = { onSelect(item) },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics {
+                            contentDescription = item.label
+                            this.selected = true
+                        },
+                    elevation = 5.dp,
+                ) {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .clickable(role = Role.Tab) { onSelect(item) }
+                        .semantics {
+                            contentDescription = item.label
+                            this.selected = false
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

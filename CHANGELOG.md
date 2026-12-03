@@ -15,6 +15,24 @@ All notable changes to `phone` are documented here. The format follows
 - Voicemail tab (carrier voicemail only, no transcription).
 - Roborazzi screenshot tests published to `docs/screenshots/`.
 
+## [0.1.1] - 2026-12-03
+
+Dark-mode legibility and a real dock.
+
+### Fixed
+- Keys, cards, pills and the delete button were near-invisible in dark mode
+  because the raised surface sat on `surface` and a black shadow cannot show on
+  near-black. Tactile surfaces now use `surfaceContainerHigh` with a stronger
+  highlight border.
+- The dock's two items looked identical in dark mode; the current screen is now
+  the only raised, tinted chip.
+
+### Added
+- `ui/PhoneShell` owns the destination switch and dock, so the app and the
+  screenshot tests render the same tree.
+- Roborazzi screenshot tests (keypad and settings, light and dark), rendered on
+  CI and published in `docs/screenshots/`.
+
 ## [0.1.0] - 2026-12-03
 
 First public preview. Keypad-first, fully offline, calls hand off to the system
